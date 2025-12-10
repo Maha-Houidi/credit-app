@@ -1,0 +1,7 @@
+/home/maha/projects/TP/examen_tp/credit-app/scoring-service/src/main/java/com/credit/bank/scoring/controller/ScoringController.java
+/home/maha/projects/TP/examen_tp/credit-app/scoring-service/src/main/java/com/credit/bank/scoring/repository/ScoreRepository.java
+/home/maha/projects/TP/examen_tp/credit-app/scoring-service/src/main/java/com/credit/bank/scoring/entity/Score.java
+/home/maha/projects/TP/examen_tp/credit-app/scoring-service/src/main/java/com/credit/bank/scoring/ScoringServiceApplication.java
+/home/maha/projects/TP/examen_tp/credit-app/scoring-service/src/main/java/com/credit/bank/scoring/dto/ScoreDTO.java
+/home/maha/projects/TP/examen_tp/credit-app/scoring-service/src/main/java/com/credit/bank/scoring/dto/ScoringRequest.java
+/home/maha/projects/TP/examen_tp/credit-app/scoring-service/src/main/java/com/credit/bank/scoring/service/ScoringService.java

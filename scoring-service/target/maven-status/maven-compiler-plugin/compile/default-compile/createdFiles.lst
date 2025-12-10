@@ -1,0 +1,9 @@
+com/credit/bank/scoring/repository/ScoreRepository.class
+com/credit/bank/scoring/dto/ScoreDTO.class
+com/credit/bank/scoring/service/ScoringService.class
+com/credit/bank/scoring/service/BlacklistResponse.class
+com/credit/bank/scoring/ScoringServiceApplication.class
+com/credit/bank/scoring/dto/ScoringRequest.class
+com/credit/bank/scoring/controller/ScoringController.class
+com/credit/bank/scoring/entity/Score.class
+com/credit/bank/scoring/entity/Score$EvaluationScore.class

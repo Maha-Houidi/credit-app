@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastCredit - Intelligent Credit System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* === LANDING SECTION === */
+        .landing {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            top: -150px;
+            left: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .landing::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .landing-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .landing-icon {
+            font-size: 6em;
+            margin-bottom: 30px;
+            display: block;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .landing h1 {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+            animation: slideUp 1s ease-out 0.1s both;
+            letter-spacing: -1px;
+        }
+
+        .landing .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 60px;
+            opacity: 0.95;
+            animation: slideUp 1s ease-out 0.2s both;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+            animation: slideUp 1s ease-out 0.3s both;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .feature h3 {
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .feature p {
+            font-size: 0.95em;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 18px 60px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+            animation: slideUp 1s ease-out 0.4s both;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* === APP SECTION === */
+        .app-section {
+            display: none;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 60px 20px;
+        }
+
+        .app-section.active {
+            display: block;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .app-header h2 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .app-header p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .form-card,
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .form-card {
+            animation-delay: 0.1s;
+        }
+
+        .result-card {
+            animation-delay: 0.2s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .form-card h2,
+        .result-card h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95em;
+            transition: all 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: #f9f9f9;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #667eea;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .result-section {
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        .result-section.active {
+            display: block;
+        }
+
+        .step {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-left: 4px solid #ddd;
+            background: #f9f9f9;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            background: #f0f0f0;
+        }
+
+        .step.success {
+            border-left-color: #4caf50;
+            background: #f1f8f6;
+        }
+
+        .step.error {
+            border-left-color: #f44336;
+            background: #fdf6f6;
+        }
+
+        .step.warning {
+            border-left-color: #ff9800;
+            background: #fff8f3;
+        }
+
+        .step-header {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-header span {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 12px;
+            color: white;
+            text-align: center;
+            line-height: 24px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .step.success .step-header span {
+            background: #4caf50;
+        }
+
+        .step.error .step-header span {
+            background: #f44336;
+        }
+
+        .step.warning .step-header span {
+            background: #ff9800;
+        }
+
+        .step-data {
+            color: #666;
+            font-size: 0.9em;
+            padding-left: 36px;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .summary h3 {
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .summary-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .summary-label {
+            font-size: 0.85em;
+            opacity: 0.85;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-value {
+            font-size: 1.15em;
+            font-weight: 600;
+        }
+
+        .decision-box {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+            border: 3px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .decision-box.accepted {
+            border-color: #4caf50;
+            background: #f1f8f6;
+        }
+
+        .decision-box.rejected {
+            border-color: #f44336;
+            background: #fdf6f6;
+        }
+
+        .decision-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .decision-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .decision-box.accepted .decision-value {
+            color: #4caf50;
+        }
+
+        .decision-box.rejected .decision-value {
+            color: #f44336;
+        }
+
+        .decision-motif {
+            font-size: 1em;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .error-alert {
+            display: none;
+            background: #fdf6f6;
+            border: 2px solid #f44336;
+            color: #f44336;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .error-alert.active {
+            display: block;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .back-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 1024px) {
+            .landing h1 {
+                font-size: 3em;
+            }
+
+            .landing .subtitle {
+                font-size: 1.2em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .landing h1 {
+                font-size: 2.2em;
+            }
+
+            .landing .subtitle {
+                font-size: 1em;
+                margin-bottom: 40px;
+            }
+
+            .landing-icon {
+                font-size: 4em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-bottom: 40px;
+            }
+
+            .feature {
+                padding: 25px 20px;
+            }
+
+            .feature-icon {
+                font-size: 2.2em;
+            }
+
+            .cta-button {
+                padding: 15px 40px;
+                font-size: 1em;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card,
+            .result-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Landing Section -->
+    <section class="landing" id="landing">
+        <div class="landing-content">
+            <span class="landing-icon">💳</span>
+            <h1>FastCredit</h1>
+            <p class="subtitle">Your Fast & Secure Credit Solution</p>
+
+            <div class="features">
+                <div class="feature">
+                    <span class="feature-icon">⚡</span>
+                    <h3>Fast Processing</h3>
+                    <p>Get instant credit decisions within seconds</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">✅</span>
+                    <h3>Transparent</h3>
+                    <p>Clear visibility into your credit evaluation</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Secure</h3>
+                    <p>Your data is protected with enterprise security</p>
+                </div>
+            </div>
+
+            <button class="cta-button" onclick="goToApp()">Apply for Credit</button>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section class="app-section" id="appSection">
+        <div class="app-container">
+            <button class="back-button" onclick="backToLanding()">← Back to Home</button>
+
+            <div class="app-header">
+                <h2>Credit Application</h2>
+                <p>Fill in your details to apply for credit</p>
+            </div>
+
+            <div class="content">
+                <!-- Form Section -->
+                <div class="form-card">
+                    <h2>Application Form</h2>
+
+                    <div class="error-alert" id="errorAlert"></div>
+
+                    <form id="creditForm">
+                        <div class="form-group">
+                            <label for="cin">CIN (ID Number) *</label>
+                            <input type="text" id="cin" name="cin" placeholder="e.g., 12345678" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nom">Last Name</label>
+                            <input type="text" id="nom" name="nom" placeholder="Your last name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prenom">First Name</label>
+                            <input type="text" id="prenom" name="prenom" placeholder="Your first name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateNaissance">Date of Birth</label>
+                            <input type="date" id="dateNaissance" name="dateNaissance">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="typeContrat">Contract Type</label>
+                            <select id="typeContrat" name="typeContrat">
+                                <option value="">Select contract type</option>
+                                <option value="CDI">CDI (Permanent)</option>
+                                <option value="CDD">CDD (Fixed-Term)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="salaire">Monthly Salary (TND)</label>
+                            <input type="number" id="salaire" name="salaire" placeholder="Your monthly salary"
+                                step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="montant">Requested Amount (TND) *</label>
+                            <input type="number" id="montant" name="montant" placeholder="10000" value="10000" required
+                                step="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duree">Duration (Months) *</label>
+                            <input type="number" id="duree" name="duree" placeholder="12" value="12" required step="1"
+                                min="1">
+                        </div>
+
+                        <button type="submit">Submit Application</button>
+                    </form>
+                </div>
+
+                <!-- Results Section -->
+                <div class="result-card">
+                    <h2>Application Status</h2>
+
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Processing your application...</p>
+                    </div>
+
+                    <div class="result-section" id="resultSection">
+                        <div class="summary" id="summary" style="display: none;">
+                            <h3>Decision Summary</h3>
+                            <div class="summary-grid" id="summaryGrid">
+                                <div class="summary-item">
+                                    <div class="summary-label">Client CIN</div>
+                                    <div class="summary-value" id="summaryCin">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Dossier Reference</div>
+                                    <div class="summary-value" id="summaryDossier">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Credit Amount (TND)</div>
+                                    <div class="summary-value" id="summaryMontant">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Monthly Payment (TND)</div>
+                                    <div class="summary-value" id="summaryMensualite">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Interest (%)</div>
+                                    <div class="summary-value" id="summaryInteret">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Credit Score</div>
+                                    <div class="summary-value" id="summaryScore">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Blacklisted</div>
+                                    <div class="summary-value" id="summaryBlacklist">-</div>
+                                </div>
+                                <div class="summary-item">
+                                    <div class="summary-label">Final Decision</div>
+                                    <div class="summary-value" id="summaryDecision">-</div>
+                                </div>
+                            </div>
+                            <div id="decisionBox" class="decision-box"></div>
+                        </div>
+                        <div id="stepsContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Navigation Functions
+        function goToApp() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('appSection').classList.add('active');
+        }
+
+        function backToLanding() {
+            document.getElementById('landing').style.display = 'flex';
+            document.getElementById('appSection').classList.remove('active');
+            resetForm();
+        }
+
+        // Form Handling
+        document.getElementById('creditForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const cin = document.getElementById('cin').value.trim();
+            const nom = document.getElementById('nom').value.trim();
+            const prenom = document.getElementById('prenom').value.trim();
+            const dateNaissance = document.getElementById('dateNaissance').value;
+            const typeContrat = document.getElementById('typeContrat').value;
+            const salaire = parseFloat(document.getElementById('salaire').value) || 0;
+            const montant = parseFloat(document.getElementById('montant').value) || 10000;
+            const duree = parseInt(document.getElementById('duree').value) || 12;
+
+            if (!cin) {
+                showError('CIN is required');
+                return;
+            }
+
+            if (montant <= 0) {
+                showError('Requested amount must be positive');
+                return;
+            }
+
+            if (duree <= 0) {
+                showError('Duration must be positive');
+                return;
+            }
+
+            const payload = {
+                cin,
+                nom,
+                prenom,
+                dateNaissance,
+                montantDemande: montant,
+                dureeDemandee: duree
+            };
+
+            // Always send salaire (can be 0 or positive)
+            if (salaire >= 0) {
+                payload.salaire = salaire;
+            }
+
+            if (typeContrat) {
+                payload.typeContrat = typeContrat;
+            }
+
+            await submitApplication(payload);
+        });
+
+        // API Call
+        async function submitApplication(payload) {
+            const loading = document.getElementById('loading');
+            const resultSection = document.getElementById('resultSection');
+            const errorAlert = document.getElementById('errorAlert');
+            const stepsContainer = document.getElementById('stepsContainer');
+            const summary = document.getElementById('summary');
+
+            loading.style.display = 'block';
+            resultSection.classList.remove('active');
+            errorAlert.classList.remove('active');
+            stepsContainer.innerHTML = '';
+            summary.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/process', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const jsonResponse = await response.json();
+
+                loading.style.display = 'none';
+
+                if (response.ok && jsonResponse.success) {
+                    // Extract the actual data from the response
+                    displayResults(jsonResponse.data);
+                    resultSection.classList.add('active');
+                } else {
+                    showError(jsonResponse.error || 'Application processing failed');
+                }
+            } catch (error) {
+                loading.style.display = 'none';
+                showError('Network error: ' + error.message);
+            }
+        }
+
+        // Display Results
+        function displayResults(data) {
+            const stepsContainer = document.getElementById('stepsContainer');
+            const summary = document.getElementById('summary');
+            const decisionBox = document.getElementById('decisionBox');
+
+            stepsContainer.innerHTML = '';
+
+            if (data.steps && Array.isArray(data.steps)) {
+                data.steps.forEach((step, index) => {
+                    const stepEl = document.createElement('div');
+                    stepEl.className = 'step ' + (step.status || 'success');
+
+                    const stepNum = index + 1;
+                    const headerHtml = `
+                        <div class="step-header">
+                            <span>${stepNum}</span>
+                            ${step.name}
+                        </div>
+                    `;
+
+                    let dataHtml = '';
+                    // Handle both 'data' and 'details' fields for compatibility
+                    const stepData = step.data || step.details;
+                    if (stepData) {
+                        if (typeof stepData === 'object') {
+                            dataHtml = `<div class="step-data"><pre>${JSON.stringify(stepData, null, 2)}</pre></div>`;
+                        } else {
+                            dataHtml = `<div class="step-data">${stepData}</div>`;
+                        }
+                    }
+
+                    stepEl.innerHTML = headerHtml + dataHtml;
+                    stepsContainer.appendChild(stepEl);
+                });
+            }
+
+            if (data.final_summary) {
+                const finalSum = data.final_summary;
+
+                // Populate summary grid with all details
+                document.getElementById('summaryCin').textContent = finalSum.cin || '-';
+                document.getElementById('summaryDossier').textContent = finalSum.referenceDossier || '-';
+                document.getElementById('summaryMontant').textContent = finalSum.montantDemande ? finalSum.montantDemande.toFixed(2) : '-';
+                document.getElementById('summaryMensualite').textContent = finalSum.mensualite ? finalSum.mensualite.toFixed(2) : '-';
+                document.getElementById('summaryInteret').textContent = finalSum.interet ? finalSum.interet.toFixed(2) : '-';
+                document.getElementById('summaryScore').textContent = finalSum.score !== undefined ? finalSum.score : '-';
+                document.getElementById('summaryBlacklist').textContent = finalSum.isBlacklisted ? 'Yes' : 'No';
+                document.getElementById('summaryDecision').textContent = finalSum.decision === 'ACCEPTE' ? 'ACCEPTED' : 'REFUSED';
+
+                // Update decision box
+                const decisionClass = finalSum.decision === 'ACCEPTE' ? 'accepted' : 'rejected';
+                decisionBox.className = 'decision-box ' + decisionClass;
+                decisionBox.innerHTML = `
+                    <div class="decision-label">Your Application Decision</div>
+                    <div class="decision-value">${finalSum.decision === 'ACCEPTE' ? 'ACCEPTED' : 'REFUSED'}</div>
+                    <div class="decision-motif">${finalSum.motif || ''}</div>
+                `;
+
+                summary.style.display = 'block';
+            }
+        }
+
+        // Error Display
+        function showError(message) {
+            const errorAlert = document.getElementById('errorAlert');
+            errorAlert.textContent = message;
+            errorAlert.classList.add('active');
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Reset Form
+        function resetForm() {
+            document.getElementById('creditForm').reset();
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('errorAlert').classList.remove('active');
+            document.getElementById('loading').style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

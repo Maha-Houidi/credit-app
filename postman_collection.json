@@ -1,0 +1,775 @@
+{
+	"info": {
+		"_postman_id": "2af1693a-a848-41f5-afb3-55356ea513bd",
+		"name": "Système d'Octroi de Crédit Bancaire",
+		"description": "Collection Postman pour tester tous les APIs du système de crédit bancaire",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25397568"
+	},
+	"item": [
+		{
+			"name": "1. CLIENT SERVICE (Port 8081)",
+			"item": [
+				{
+					"name": "1.1 Créer/Récupérer un Client",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cin\": \"12345678\",\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"dateNaissance\": \"1985-03-15\",\n  \"salaireMensuel\": 2500,\n  \"typeContrat\": \"CDI\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/clients/get-or-create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"clients",
+								"get-or-create"
+							]
+						},
+						"description": "Crée ou récupère un client existant"
+					},
+					"response": []
+				},
+				{
+					"name": "1.2 Récupérer un Client par CIN",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/clients/12345678",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"clients",
+								"12345678"
+							]
+						},
+						"description": "Récupère les infos d'un client par son CIN"
+					},
+					"response": []
+				},
+				{
+					"name": "1.3 Mettre à jour un Client",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cin\": \"12345678\",\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"dateNaissance\": \"1985-03-15\",\n  \"salaireMensuel\": 3000,\n  \"typeContrat\": \"CDI\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/clients/12345678",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"clients",
+								"12345678"
+							]
+						},
+						"description": "Met à jour les informations d'un client"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. BARÈMES SERVICE (Port 8082)",
+			"item": [
+				{
+					"name": "2.1 Créer un Barème",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceBareme\": \"BAR001\",\n  \"tauxNominal\": 5.5,\n  \"dureeMinimale\": 12,\n  \"dureeMaximale\": 60,\n  \"montantMinimal\": 5000,\n  \"montantMaximal\": 50000\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/baremes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"baremes"
+							]
+						},
+						"description": "Crée un nouveau barème de crédit"
+					},
+					"response": []
+				},
+				{
+					"name": "2.2 Sélectionner un Barème",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/baremes/select?duree=36&montant=20000",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"baremes",
+								"select"
+							],
+							"query": [
+								{
+									"key": "duree",
+									"value": "36"
+								},
+								{
+									"key": "montant",
+									"value": "20000"
+								}
+							]
+						},
+						"description": "Sélectionne automatiquement le barème le plus avantageux pour une durée et montant donnés"
+					},
+					"response": []
+				},
+				{
+					"name": "2.4 Lister tous les Barèmes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/baremes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"api",
+								"baremes"
+							]
+						},
+						"description": "Récupère la liste de tous les barèmes disponibles"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. CREDIT SERVICE (Port 8083)",
+			"item": [
+				{
+					"name": "3.1 Simuler un Crédit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clientCin\": \"12345678\",\n  \"montantDemande\": 20000,\n  \"dureeDemandee\": 36\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8083/api/credits/simulate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"credits",
+								"simulate"
+							]
+						},
+						"description": "Simule un crédit et calcule la mensualité. Appelle automatiquement Barèmes Service."
+					},
+					"response": []
+				},
+				{
+					"name": "3.2 Récupérer un Dossier de Crédit",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/api/credits/DOSS-537bed56-11e7-4deb-acff-15211267162e",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"credits",
+								"DOSS-537bed56-11e7-4deb-acff-15211267162e"
+							]
+						},
+						"description": "Récupère les détails d'un dossier de crédit"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. BLACKLIST SERVICE (Port 8084)",
+			"item": [
+				{
+					"name": "4.2 Vérifier si un Client est Blacklisté",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/blacklist/check/12345678",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"blacklist",
+								"check",
+								"12345678"
+							]
+						},
+						"description": "Vérifie si un client est dans la blacklist BCT"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. SCORING SERVICE (Port 8085)",
+			"item": [
+				{
+					"name": "5.1 Calculer le Score (Client Accepté)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS001\",\n  \"clientCin\": \"12345678\",\n  \"salaire\": 3500,\n  \"typeContrat\": \"CDI\",\n  \"mensualite\": 650\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8085/api/scoring/calculate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"scoring",
+								"calculate"
+							]
+						},
+						"description": "Calcule le score de crédit. Algorithme: Si blacklisté → ROUGE, sinon: Salaire>2000→+20, CDI→+30, Ratio<0.45→+50. Évaluation: Score<50→ROUGE, Score≥50→VERT"
+					},
+					"response": []
+				},
+				{
+					"name": "5.3 Calculer le Score (Salaire Moyen, CDD)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS003\",\n  \"clientCin\": \"87654321\",\n  \"salaire\": 1500,\n  \"typeContrat\": \"CDD\",\n  \"mensualite\": 800\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8085/api/scoring/calculate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"scoring",
+								"calculate"
+							]
+						},
+						"description": "Calcule le score d'un client avec salaire moyen et contrat CDD → Score = 10 + 0 = 10 → ROUGE"
+					},
+					"response": []
+				},
+				{
+					"name": "5.4 Récupérer un Score",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8085/api/scoring/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"scoring",
+								"1"
+							]
+						},
+						"description": "Récupère un score spécifique par son ID"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "6. DECISION SERVICE (Port 8086)",
+			"item": [
+				{
+					"name": "6.1 Prendre une Décision (ACCEPTATION)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS001\",\n  \"scoreEvaluation\": \"VERT\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8086/api/decisions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8086",
+							"path": [
+								"api",
+								"decisions"
+							]
+						},
+						"description": "Crée une décision ACCEPTATION pour un client avec évaluation VERT"
+					},
+					"response": []
+				},
+				{
+					"name": "6.2 Prendre une Décision (REFUS)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS002\",\n  \"scoreEvaluation\": \"ROUGE\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8086/api/decisions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8086",
+							"path": [
+								"api",
+								"decisions"
+							]
+						},
+						"description": "Crée une décision REFUS pour un client avec évaluation ROUGE"
+					},
+					"response": []
+				},
+				{
+					"name": "6.3 Récupérer une Décision",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8086/api/decisions/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8086",
+							"path": [
+								"api",
+								"decisions",
+								"1"
+							]
+						},
+						"description": "Récupère une décision spécifique par son ID"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "7. FLUX COMPLET (TEST END-TO-END)",
+			"item": [
+				{
+					"name": "7.1 1. Créer Client",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cin\": \"FL001234\",\n  \"nom\": \"Flux\",\n  \"prenom\": \"Test\",\n  \"dateNaissance\": \"1990-06-20\",\n  \"salaireMensuel\": 4000,\n  \"typeContrat\": \"CDI\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/clients/get-or-create",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"clients",
+								"get-or-create"
+							]
+						},
+						"description": "Étape 1 du flux: Créer un client"
+					},
+					"response": []
+				},
+				{
+					"name": "7.2 Simuler Crédit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clientCin\": \"FL001234\",\n  \"montantDemande\": 30000,\n  \"dureeDemandee\": 48\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8083/api/credits/simulate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"api",
+								"credits",
+								"simulate"
+							]
+						},
+						"description": "Étape 2 du flux: Simuler un crédit et obtenir le numéro de dossier"
+					},
+					"response": []
+				},
+				{
+					"name": "7.3 Vérifier Blacklist",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/blacklist/check/FL001234",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8084",
+							"path": [
+								"api",
+								"blacklist",
+								"check",
+								"FL001234"
+							]
+						},
+						"description": "Étape 3 du flux: Vérifier que le client n'est pas blacklisté"
+					},
+					"response": []
+				},
+				{
+					"name": "7.4  Calculer Score",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS_FLUX_001\",\n  \"clientCin\": \"FL001234\",\n  \"salaire\": 4000,\n  \"typeContrat\": \"CDI\",\n  \"mensualite\": 625\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8085/api/scoring/calculate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"scoring",
+								"calculate"
+							]
+						},
+						"description": "Étape 4 du flux: Calculer le score (4000→+20, CDI→+30, 625/4000=0.156→+50 = Score: 100 → VERT)"
+					},
+					"response": []
+				},
+				{
+					"name": "7.5 Prendre Décision",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS_FLUX_001\",\n  \"scoreEvaluation\": \"VERT\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8086/api/decisions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8086",
+							"path": [
+								"api",
+								"decisions"
+							]
+						},
+						"description": "Étape 5 du flux: Prendre la décision finale (VERT → ACCEPTATION)"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "8. CAMUNDA BPM",
+			"item": [
+				{
+					"name": "8.1 Accéder à Camunda Cockpit",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/camunda/app/cockpit/default/#/dashboard",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"camunda",
+								"app",
+								"cockpit",
+								"default",
+								""
+							],
+							"hash": "/dashboard"
+						},
+						"description": "Accès au cockpit Camunda pour visualiser les workflows"
+					},
+					"response": []
+				},
+				{
+					"name": "8.2 Accéder à Camunda Tasklist",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/camunda/app/tasklist/default/#/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"camunda",
+								"app",
+								"tasklist",
+								"default",
+								""
+							],
+							"hash": "/"
+						},
+						"description": "Accès à la liste des tâches Camunda"
+					},
+					"response": []
+				},
+				{
+					"name": "8.3 Lister les Processus Déployés",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/engine-rest/process-definition",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"engine-rest",
+								"process-definition"
+							]
+						},
+						"description": "Liste les processus BPMN déployés dans Camunda"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "9. TESTS DE VALIDATION",
+			"item": [
+				{
+					"name": "9.1 Test Salaire Bas (Score < 50)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS_LOW_SALARY\",\n  \"clientCin\": \"LOW123456\",\n  \"salaire\": 800,\n  \"typeContrat\": \"CDD\",\n  \"mensualite\": 500\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8085/api/scoring/calculate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"scoring",
+								"calculate"
+							]
+						},
+						"description": "Test: Salaire < 1000 → 0 point, CDD → 0 point, Ratio > 0.45 → 0 point. Score = 0 → ROUGE → REFUS"
+					},
+					"response": []
+				},
+				{
+					"name": "9.2 Test Ratio de Mensualité Élevé",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS_HIGH_RATIO\",\n  \"clientCin\": \"HIGH123456\",\n  \"salaire\": 2500,\n  \"typeContrat\": \"CDI\",\n  \"mensualite\": 1200\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8085/api/scoring/calculate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"scoring",
+								"calculate"
+							]
+						},
+						"description": "Test: Salaire 2500 → +20, CDI → +30, Ratio 1200/2500=0.48 > 0.45 → 0. Score = 50 → VERT → ACCEPTATION (limite)"
+					},
+					"response": []
+				},
+				{
+					"name": "9.3 Test Client Optimal",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"referenceDossier\": \"DOS_OPTIMAL\",\n  \"clientCin\": \"OPT123456\",\n  \"salaire\": 5000,\n  \"typeContrat\": \"CDI\",\n  \"mensualite\": 200\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8085/api/scoring/calculate",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8085",
+							"path": [
+								"api",
+								"scoring",
+								"calculate"
+							]
+						},
+						"description": "Test: Cas optimal. Salaire 5000 → +20, CDI → +30, Ratio 200/5000=0.04 < 0.45 → +50. Score = 100 → VERT → ACCEPTATION"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

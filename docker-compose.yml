@@ -1,0 +1,122 @@
+version: "3.8"
+
+services:
+  # Databases
+  postgres-client:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: client_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_client_data:/var/lib/postgresql/data
+    networks:
+      - credit-network
+
+  postgres-baremes:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: baremes_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_baremes_data:/var/lib/postgresql/data
+    networks:
+      - credit-network
+
+  postgres-credit:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: credit_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_credit_data:/var/lib/postgresql/data
+    networks:
+      - credit-network
+
+  postgres-scoring:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: scoring_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_scoring_data:/var/lib/postgresql/data
+    networks:
+      - credit-network
+
+  postgres-decision:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: decision_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5436:5432"
+    volumes:
+      - postgres_decision_data:/var/lib/postgresql/data
+    networks:
+      - credit-network
+
+  postgres-blacklist:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: blacklist_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5437:5432"
+    volumes:
+      - postgres_blacklist_data:/var/lib/postgresql/data
+    networks:
+      - credit-network
+
+  postgres-camunda:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: camunda_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5438:5432"
+    volumes:
+      - postgres_camunda_data:/var/lib/postgresql/data
+    networks:
+      - credit-network
+
+  # Camunda Engine
+  camunda:
+    image: camunda/camunda-bpm-platform:7.19.0
+    ports:
+      - "8080:8080"
+    environment:
+      DB_DRIVER: org.postgresql.Driver
+      DB_URL: jdbc:postgresql://postgres-camunda:5432/camunda_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres123
+      CAMUNDA_BPM_WELCOME_ENABLED: "true"
+    depends_on:
+      - postgres-camunda
+    networks:
+      - credit-network
+
+volumes:
+  postgres_client_data:
+  postgres_baremes_data:
+  postgres_credit_data:
+  postgres_scoring_data:
+  postgres_decision_data:
+  postgres_blacklist_data:
+  postgres_camunda_data:
+
+networks:
+  credit-network:

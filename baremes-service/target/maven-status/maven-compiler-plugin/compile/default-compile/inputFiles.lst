@@ -1,0 +1,7 @@
+/home/maha/projects/TP/examen_tp/credit-app/baremes-service/src/main/java/com/credit/bank/baremes/dto/BaremeDTO.java
+/home/maha/projects/TP/examen_tp/credit-app/baremes-service/src/main/java/com/credit/bank/baremes/entity/Bareme.java
+/home/maha/projects/TP/examen_tp/credit-app/baremes-service/src/main/java/com/credit/bank/baremes/BaremesServiceApplication.java
+/home/maha/projects/TP/examen_tp/credit-app/baremes-service/src/main/java/com/credit/bank/baremes/service/BaremeService.java
+/home/maha/projects/TP/examen_tp/credit-app/baremes-service/src/main/java/com/credit/bank/baremes/controller/BaremeController.java
+/home/maha/projects/TP/examen_tp/credit-app/baremes-service/src/main/java/com/credit/bank/baremes/repository/BaremeRepository.java
+/home/maha/projects/TP/examen_tp/credit-app/baremes-service/src/main/java/com/credit/bank/baremes/config/BaremeDataLoader.java

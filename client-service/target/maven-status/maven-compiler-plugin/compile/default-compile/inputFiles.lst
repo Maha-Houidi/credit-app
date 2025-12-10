@@ -1,0 +1,6 @@
+/home/maha/projects/TP/examen_tp/credit-app/client-service/src/main/java/com/credit/bank/client/entity/Client.java
+/home/maha/projects/TP/examen_tp/credit-app/client-service/src/main/java/com/credit/bank/client/dto/ClientDTO.java
+/home/maha/projects/TP/examen_tp/credit-app/client-service/src/main/java/com/credit/bank/client/service/ClientService.java
+/home/maha/projects/TP/examen_tp/credit-app/client-service/src/main/java/com/credit/bank/client/controller/ClientController.java
+/home/maha/projects/TP/examen_tp/credit-app/client-service/src/main/java/com/credit/bank/client/repository/ClientRepository.java
+/home/maha/projects/TP/examen_tp/credit-app/client-service/src/main/java/com/credit/bank/client/ClientServiceApplication.java

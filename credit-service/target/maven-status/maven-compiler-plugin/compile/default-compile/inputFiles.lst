@@ -1,0 +1,7 @@
+/home/maha/projects/TP/examen_tp/credit-app/credit-service/src/main/java/com/credit/bank/credit/service/CreditService.java
+/home/maha/projects/TP/examen_tp/credit-app/credit-service/src/main/java/com/credit/bank/credit/CreditServiceApplication.java
+/home/maha/projects/TP/examen_tp/credit-app/credit-service/src/main/java/com/credit/bank/credit/dto/DossierCreditDTO.java
+/home/maha/projects/TP/examen_tp/credit-app/credit-service/src/main/java/com/credit/bank/credit/dto/SimulationRequest.java
+/home/maha/projects/TP/examen_tp/credit-app/credit-service/src/main/java/com/credit/bank/credit/entity/DossierCredit.java
+/home/maha/projects/TP/examen_tp/credit-app/credit-service/src/main/java/com/credit/bank/credit/repository/DossierCreditRepository.java
+/home/maha/projects/TP/examen_tp/credit-app/credit-service/src/main/java/com/credit/bank/credit/controller/CreditController.java

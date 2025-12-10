@@ -1,0 +1,9 @@
+com/credit/bank/credit/dto/SimulationRequest.class
+com/credit/bank/credit/dto/DossierCreditDTO.class
+com/credit/bank/credit/entity/DossierCredit.class
+com/credit/bank/credit/controller/CreditController.class
+com/credit/bank/credit/CreditServiceApplication.class
+com/credit/bank/credit/service/BaremeResponse.class
+com/credit/bank/credit/controller/CreditController$ErrorResponse.class
+com/credit/bank/credit/service/CreditService.class
+com/credit/bank/credit/repository/DossierCreditRepository.class

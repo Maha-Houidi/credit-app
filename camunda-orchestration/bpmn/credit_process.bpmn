@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+                  id="Definitions_1"
+                  targetNamespace="http://camunda.org/examples">
+
+  <bpmn:process id="credit_process" name="Credit Process" isExecutable="true">
+
+    <bpmn:startEvent id="StartEvent_1" name="Nouvelle demande de crédit"/>
+
+    <!-- Étape 1: Créer ou récupérer le client -->
+    <bpmn:sequenceFlow id="flow1" sourceRef="StartEvent_1" targetRef="Task_CheckClient"/>
+    <bpmn:serviceTask id="Task_CheckClient"
+                      name="Créer/Récupérer Client"
+                      camunda:type="external"
+                      camunda:topic="client-check"/>
+
+    <!-- Étape 2: Vérifier la blacklist -->
+    <bpmn:sequenceFlow id="flow2" sourceRef="Task_CheckClient" targetRef="Task_CheckBlacklist"/>
+    <bpmn:serviceTask id="Task_CheckBlacklist"
+                      name="Vérifier Blacklist"
+                      camunda:type="external"
+                      camunda:topic="blacklist-check"/>
+
+    <!-- Étape 3: Simuler le crédit -->
+    <bpmn:sequenceFlow id="flow3" sourceRef="Task_CheckBlacklist" targetRef="Task_Simulate"/>
+    <bpmn:serviceTask id="Task_Simulate"
+                      name="Simuler Crédit"
+                      camunda:type="external"
+                      camunda:topic="simulate"/>
+
+    <!-- Étape 4: Calculer le scoring -->
+    <bpmn:sequenceFlow id="flow4" sourceRef="Task_Simulate" targetRef="Task_Scoring"/>
+    <bpmn:serviceTask id="Task_Scoring"
+                      name="Calculer Scoring"
+                      camunda:type="external"
+                      camunda:topic="scoring"/>
+
+    <!-- Étape 5: Prendre la décision -->
+    <bpmn:sequenceFlow id="flow5" sourceRef="Task_Scoring" targetRef="Task_Decision"/>
+    <bpmn:serviceTask id="Task_Decision"
+                      name="Prendre Décision"
+                      camunda:type="external"
+                      camunda:topic="decision"/>
+
+    <bpmn:sequenceFlow id="flow6" sourceRef="Task_Decision" targetRef="EndEvent_1"/>
+
+    <bpmn:endEvent id="EndEvent_1" name="Décision prise"/>
+
+  </bpmn:process>
+</bpmn:definitions>

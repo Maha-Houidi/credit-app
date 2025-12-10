@@ -1,0 +1,7 @@
+com/credit/bank/client/entity/Client$TypeContrat.class
+com/credit/bank/client/controller/ClientController.class
+com/credit/bank/client/repository/ClientRepository.class
+com/credit/bank/client/dto/ClientDTO.class
+com/credit/bank/client/entity/Client.class
+com/credit/bank/client/ClientServiceApplication.class
+com/credit/bank/client/service/ClientService.class

@@ -1,0 +1,7 @@
+com/credit/bank/baremes/service/BaremeService.class
+com/credit/bank/baremes/controller/BaremeController.class
+com/credit/bank/baremes/repository/BaremeRepository.class
+com/credit/bank/baremes/config/BaremeDataLoader.class
+com/credit/bank/baremes/dto/BaremeDTO.class
+com/credit/bank/baremes/BaremesServiceApplication.class
+com/credit/bank/baremes/entity/Bareme.class
